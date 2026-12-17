@@ -10,6 +10,7 @@ MODELS = {
     "deontic": ("models/deontic/final", "Deontic"),
     "object": ("models/object/final", "DirectObject"),
     "attribute": ("models/attribute/final", "Attribute"),
+    "aim": ("models/aim/final", "Aim"),
 }
 
 INPUT_PATH = "input/chap_1_&_2.txt"

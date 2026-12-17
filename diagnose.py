@@ -23,11 +23,12 @@ import numpy as np
 
 from splits import group_kfold
 
-COMPONENTS = ["deontic", "attribute", "object"]
+COMPONENTS = ["deontic", "aim", "attribute", "object"]
 LABEL_NAMES = {
     "deontic": ["O", "B-DEO", "I-DEO"],
     "object": ["O", "B-DOBJ", "I-DOBJ"],
     "attribute": ["O", "B-ATTR", "I-ATTR"],
+    "aim": ["O", "B-AIM", "I-AIM"],
 }
 B, I = 1, 2
 
@@ -174,9 +175,9 @@ def train_and_predict(model_name, name, train_rows, eval_sets, epochs, seed, wei
                   data_collator=DataCollatorForTokenClassification(tok),
                   processing_class=tok)
     if weighted:
-        from weighting import CLASS_WEIGHTS, WeightedTrainer
+        from weighting import WeightedTrainer, class_weights
         trainer = WeightedTrainer(
-            class_weights=torch.tensor(CLASS_WEIGHTS[name], dtype=torch.float), **common)
+            class_weights=class_weights([r["ner_tags"] for r in train_rows]), **common)
     else:
         trainer = Trainer(**common)
     trainer.train()
@@ -241,7 +242,7 @@ def main():
     ap.add_argument("--fractions", nargs="+", type=float, default=[0.25, 0.5, 0.75, 1.0])
     ap.add_argument("--epochs", type=int, default=10)
     ap.add_argument("--model", default="PlanTL-GOB-ES/RoBERTalex")
-    ap.add_argument("--unweighted", action="store_true", help="plain cross-entropy instead of CLASS_WEIGHTS")
+    ap.add_argument("--unweighted", action="store_true", help="plain cross-entropy instead of weighting.class_weights")
     ap.add_argument("--no-model", action="store_true", help="lexicon baseline only (fast, no GPU)")
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--out", default="diagnostics")

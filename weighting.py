@@ -1,11 +1,17 @@
+import numpy as np
 import torch
 from transformers import Trainer
 
-CLASS_WEIGHTS = {
-    "deontic":   [1.0, 6.0, 5.5],
-    "object":    [1.0, 12.0, 10.0],
-    "attribute": [1.0, 5.0, 3.5],
-}
+
+def class_weights(tag_lists):
+    """[O, B, I] loss weights from word-level tags: sqrt(count(O) / count(label)),
+    with I capped at B (I is near-absent where spans are one word: deontic, aim).
+    The earlier hand-tuned weights for deontic and attribute matched this rule;
+    a heavier object weight ([1, 12, 10]) made the model tag objects everywhere."""
+    c = np.bincount([t for tags in tag_lists for t in tags], minlength=3).astype(float)
+    b = (c[0] / max(c[1], 1)) ** 0.5
+    i = min((c[0] / max(c[2], 1)) ** 0.5, b)
+    return torch.tensor([1.0, b, i], dtype=torch.float)
 
 
 class WeightedTrainer(Trainer):

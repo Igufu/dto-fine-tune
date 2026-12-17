@@ -7,6 +7,7 @@ LABEL_NAMES = {
     "deontic": ["O", "B-DEO", "I-DEO"],
     "object": ["O", "B-DOBJ", "I-DOBJ"],
     "attribute": ["O", "B-ATTR", "I-ATTR"],
+    "aim": ["O", "B-AIM", "I-AIM"],
 }
 
 

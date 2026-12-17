@@ -11,6 +11,7 @@ raw_datasets = {
     'deontic': load_dataset('json', data_files='labeled_data/deontic.jsonl')['train'],
     'object': load_dataset('json', data_files='labeled_data/object.jsonl')['train'],
     'attribute': load_dataset('json', data_files='labeled_data/attribute.jsonl')['train'],
+    'aim': load_dataset('json', data_files='labeled_data/aim.jsonl')['train'],
 }
 
 tokenizer = AutoTokenizer.from_pretrained("PlanTL-GOB-ES/RoBERTalex", add_prefix_space=True)
@@ -29,7 +30,9 @@ def shift_label(label):
     return label
 
 
-def align_labels_with_tokens(labels, word_ids):
+def align_labels_with_tokens(labels, word_ids, first_subword_only=False):
+    """first_subword_only=True masks continuation subwords with -100, so metrics
+    score one label per word, the way inference reads predictions."""
     new_labels = []
     current_word = None
     for word_id in word_ids:
@@ -39,19 +42,23 @@ def align_labels_with_tokens(labels, word_ids):
             # Start of a new word!
             current_word = word_id
             new_labels.append(labels[word_id])
+        elif first_subword_only:
+            new_labels.append(-100)
         else:
             new_labels.append(shift_label(labels[word_id]))
     return new_labels
 
 
-def tokenize_and_align_labels(examples):
+def tokenize_and_align_labels(examples, first_subword_only=False):
     tokenized_inputs = tokenizer(
         examples["tokens"], truncation=True, is_split_into_words=True
     )
     new_labels = []
     for i, labels in enumerate(examples["ner_tags"]):
         word_ids = tokenized_inputs.word_ids(i)
-        new_labels.append(align_labels_with_tokens(labels, word_ids))
+        new_labels.append(
+            align_labels_with_tokens(labels, word_ids, first_subword_only)
+        )
 
     tokenized_inputs["labels"] = new_labels
     return tokenized_inputs

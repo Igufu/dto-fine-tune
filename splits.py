@@ -6,8 +6,18 @@ train and test and inflates the test score.
 import numpy as np
 
 
+def _near(a, b, threshold):
+    inter = len(a & b)
+    if inter / len(a | b) >= threshold:
+        return True
+    # a statement embedded in a longer one (build_datasets labels both)
+    small = min(len(a), len(b))
+    return small >= 5 and inter / small >= 0.9
+
+
 def duplicate_groups(token_lists, threshold=0.8):
-    """Cluster rows whose word sets have Jaccard >= threshold. Returns a group id per row."""
+    """Cluster rows that are near-copies (word-set Jaccard >= threshold) or where
+    one is (almost) contained in the other. Returns a group id per row."""
     sets = [set(w.lower() for w in tokens) for tokens in token_lists]
     parent = list(range(len(sets)))
 
@@ -19,7 +29,7 @@ def duplicate_groups(token_lists, threshold=0.8):
 
     for i in range(len(sets)):
         for j in range(i + 1, len(sets)):
-            if len(sets[i] & sets[j]) / len(sets[i] | sets[j]) >= threshold:
+            if _near(sets[i], sets[j], threshold):
                 parent[find(i)] = find(j)
     return [find(i) for i in range(len(sets))]
 

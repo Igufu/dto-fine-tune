@@ -1,0 +1,225 @@
+T1	Deontic 4479 4484	deben
+T2	Deontic 33699 33705	pueden
+T3	Deontic 42630 42640	permitirán
+T4	DirectObject 2329 2419	Plan de Prevención y Descontaminación Atmosférica para la Región Metropolitana de Santiago
+T5	DirectObject 2453 2455	DS
+T6	DirectObject 2765 2825	Zona Saturada por Material Particulado Fino Respirable MP2,5
+T7	DirectObject 3000 3007	proceso
+T8	DirectObject 3011 3110	elaboración del Plan de Descontaminación Atmosférica por Material Particulado Fino Respirable MP2,5
+T9	DirectObject 3287 3432	proceso de revisión, reformulación y actualización del Plan de Prevención y Descontaminación Atmosférica para la Región Metropolitana de Santiago
+T10	DirectObject 3436 3442	citado
+T11	DirectObject 4722 4757	mejoramiento de la calidad del aire
+T12	DirectObject 5053 5094	importante de las concentraciones medidas
+T13	DirectObject 5815 5847	control del material particulado
+T14	DirectObject 6051 6101	anteproyecto para una nueva reformulación del Plan
+T15	DirectObject 6672 6689	acciones del PPDA
+T16	DirectObject 7343 7352	ciudadana
+T17	DirectObject 7658 7693	respecto del texto del anteproyecto
+T18	DirectObject 8656 8687	el proyecto definitivo del PPDA
+T19	DirectObject 8763 8767	plan
+T20	DirectObject 9074 9116	Plan de Prevención y Descontaminación para
+T21	DirectObject 9664 9699	antecedentes fundantes del presente
+T22	DirectObject 9961 9963	DS
+T23	DirectObject 10237 10327	Plan de Prevención y Descontaminación Atmosférica para la Región Metropolitana de Santiago
+T24	DirectObject 10527 10529	DS
+T25	DirectObject 10591 10652	Zona Saturada por MP2,5 a la Región Metropolitana de Santiago
+T26	DirectObject 10792 10808	anteproyecto del
+T27	DirectObject 10809 10845	Plan de Descontaminación Atmosférica
+T28	DirectObject 11125 11132	proceso
+T29	DirectObject 11136 11179	revisión, reformulación y actualización del
+T30	DirectObject 11180 11211	DS N°66, de 2009, de Minsegpres
+T31	DirectObject 11374 11386	Antecedentes
+T32	DirectObject 11407 11411	Zona
+T33	DirectObject 13054 13068	Meteorológicos
+T34	DirectObject 13258 13343	patrones meteorológicos que modulan la capacidad de remoción del material particulado
+T35	DirectObject 13944 13953	condición
+T36	DirectObject 15787 15799	Antecedentes
+T37	DirectObject 15903 15910	cambios
+T38	DirectObject 17145 17152	Gráfico
+T39	DirectObject 17165 17244	medidas adoptadas para el control del material particulado y sus precursores en
+T40	DirectObject 17367 17409	concentración de MP2,5 y principales hitos
+T41	DirectObject 18213 18243	dato anual de las 3 estaciones
+T42	DirectObject 18432 18467	aumento de parque vehicular liviano
+T43	DirectObject 18479 18501	de calefactores a leña
+T44	DirectObject 19003 19012	Evolución
+T45	DirectObject 19193 19213	material particulado
+T46	DirectObject 19275 19295	material particulado
+T47	DirectObject 19573 19629	de la fracción fina y gruesa del MP10, estación Pudahuel
+T48	DirectObject 19640 19645	MP2,5
+T49	DirectObject 20401 20412	particulado
+T50	DirectObject 20881 20901	material particulado
+T51	DirectObject 21152 21160	orgánico
+T52	DirectObject 21488 21505	química del MP2,5
+T53	DirectObject 21823 21883	análisis de filtros de material particulado para la Estación
+T54	DirectObject 22849 22865	Operacional para
+T55	DirectObject 23667 23674	Niveles
+T56	DirectObject 23782 23787	Norma
+T57	DirectObject 23791 23798	Calidad
+T58	DirectObject 23965 23967	DS
+T59	DirectObject 24076 24085	ambiental
+T60	DirectObject 24100 24122	particulado respirable
+T61	DirectObject 24452 24471	Número de Episodios
+T62	DirectObject 24607 24616	episodios
+T63	DirectObject 24929 24937	Promedio
+T64	DirectObject 25677 25682	Mario
+T65	DirectObject 25763 25777	de Calidad del
+T66	DirectObject 27024 27039	valores anuales
+T67	DirectObject 27144 27180	Valores trianuales de gases normados
+T68	DirectObject 27197 27208	de norma al
+T69	DirectObject 27356 27364	Material
+T70	DirectObject 27377 27381	Fino
+T71	DirectObject 27726 27736	estaciones
+T72	DirectObject 27782 27805	estación de Cerro Navia
+T73	DirectObject 27839 27887	estaciones de Quilicura, Puente Alto y Talagante
+T74	DirectObject 29180 29224	cumplimiento de la norma trianual para Gases
+T75	DirectObject 29349 29364	valores anuales
+T76	DirectObject 29469 29515	Valores anuales y trianuales para MP10 y MP2,5
+T77	DirectObject 29521 29531	superación
+T78	DirectObject 29998 30050	de la norma diaria y anual para Material Particulado
+T79	DirectObject 30322 30358	estado de Latencia o Saturación para
+T80	DirectObject 30627 30668	reducción de los niveles de concentración
+T81	DirectObject 30827 30832	nivel
+T82	DirectObject 30836 30840	MP10
+T83	DirectObject 30843 30848	MP2,5
+T84	DirectObject 31020 31033	meta trianual
+T85	DirectObject 31037 31041	MP10
+T86	DirectObject 31262 31321	medidas de control de emisiones para material particulado y
+T87	DirectObject 31500 31517	normas de calidad
+T88	DirectObject 32523 32532	estado de
+T89	DirectObject 32628 32678	resumen de las metas de calidad del aire para cada
+T90	DirectObject 32833 32838	de CO
+T91	DirectObject 32878 32883	Norma
+T92	DirectObject 33048 33106	resumen de las metas de calidad del aire para MP10 y MP2,5
+T93	DirectObject 33160 33206	Valores anuales y trianuales para MP10 y MP2,5
+T94	DirectObject 33212 33222	superación
+T95	DirectObject 33350 33355	metas
+T96	DirectObject 33819 33825	número
+T97	DirectObject 33829 33843	episodios para
+T98	DirectObject 34071 34118	concentraciones diarias máximas de MP10 y MP2,5
+T99	DirectObject 34177 34181	días
+T100	DirectObject 34241 34283	concentraciones trianuales de MP10 y MP2,5
+T101	DirectObject 34313 34348	concentraciones trianuales de ozono
+T102	DirectObject 34404 34416	de Emisiones
+T103	DirectObject 34480 34567	contribución de emisiones directas de MP2,5 y emisiones de gases precursores por sector
+T104	DirectObject 34722 34745	inventario de emisiones
+T105	DirectObject 34885 34889	38,5
+T106	DirectObject 34904 34921	directas de MP2,5
+T107	DirectObject 37360 37370	Beneficios
+T108	DirectObject 37373 37388	costos del PPDA
+T109	DirectObject 37398 37400	DS
+T110	DirectObject 37566 37582	Análisis General
+T111	DirectObject 37629 37680	planes de prevención y descontaminación atmosférica
+T112	DirectObject 37690 37701	metodología
+T113	DirectObject 38975 38985	beneficios
+T114	DirectObject 39423 39435	relacionados
+T115	DirectObject 39669 39688	resultados de MP2,5
+T116	DirectObject 39827 39838	principales
+T117	DirectObject 39839 39877	resultados de la elaboración del AGIES
+T118	DirectObject 40006 40028	reducción en emisiones
+T119	DirectObject 40696 40732	Reducciones en emisiones del PDA por
+T120	DirectObject 41619 41628	reducción
+T121	DirectObject 41635 41665	concentración anual para MP2,5
+T122	DirectObject 41742 41750	conjunto
+T123	DirectObject 42659 42707	normas de MP2,5 diaria y anualal año 2024 y 2025
+T124	DirectObject 42821 42826	ozono
+T125	DirectObject 42857 42859	CO
+T126	DirectObject 42885 42893	conjunto
+T127	DirectObject 43123 43145	10 µg/m3 para MP2,5 en
+T128	DirectObject 43787 43809	beneficios valorizados
+T129	DirectObject 43830 43832	MM
+T130	DirectObject 43947 43965	costos valorizados
+T131	DirectObject 44272 44290	beneficios netos12
+T132	DirectObject 44425 44487	implementación del PPDA de la Región Metropolitana de Santiago
+T133	DirectObject 46392 46399	medidas
+T134	DirectObject 47884 47895	Combustible
+T135	DirectObject 49797 49808	Combustible
+T136	DirectObject 50008 50015	Sistema
+T137	DirectObject 50348 50376	energía eléctrica o mecánica
+T138	DirectObject 50395 50414	producción de calor
+T139	DirectObject 54010 54020	maquinaria
+T140	DirectObject 54173 54179	sólido
+T141	DirectObject 54456 54462	sólido
+T142	DirectObject 54589 54596	NCh2907
+T143	DirectObject 55116 55126	NCh62:2000
+T144	DirectObject 55378 55388	NCh64:1995
+T145	DirectObject 55389 55397	Gasolina
+T146	DirectObject 55939 55949	NCh63:2000
+T147	DirectObject 56809 56815	leña y
+T148	DirectObject 56823 56830	vegetal
+T149	DirectObject 57529 57536	Plantel
+T150	DirectObject 58717 58724	proceso
+T151	DirectObject 59161 59172	Instrumento
+T152	Attribute 2244 2265	Ministerio Secretaría
+T153	Attribute 4169 4189	Región Metropolitana
+T154	Attribute 4193 4201	Santiago
+T155	Attribute 5392 5403	residencias
+T156	Attribute 7535 7589	Consejo Consultivo Regional de la Región Metropolitana
+T157	Attribute 7606 7625	Consultivo Nacional
+T158	Attribute 10096 10128	Región Metropolitana de Santiago
+T159	Attribute 11516 11548	Región Metropolitana de Santiago
+T160	Attribute 18145 18158	Independencia
+T161	Attribute 18330 18345	camiones, buses
+T162	Attribute 18348 18357	industria
+T163	Attribute 23987 24016	Ministerio del Medio Ambiente
+T164	Attribute 27003 27008	gases
+T165	Attribute 27996 28001	Medio
+T166	Attribute 29265 29283	del Medio Ambiente
+T167	Attribute 29597 29615	del Medio Ambiente
+T168	Attribute 30072 30090	del Medio Ambiente
+T169	Attribute 30193 30198	Medio
+T170	Attribute 32952 32970	del Medio Ambiente
+T171	Attribute 33287 33305	del Medio Ambiente
+T172	Attribute 34766 34771	Usach
+T173	Attribute 37398 37400	DS
+T174	Attribute 43023 43033	maquinaria
+T175	Attribute 47884 47895	Combustible
+T176	Attribute 48270 48277	caldera
+T177	Attribute 48416 48423	caldera
+T178	Attribute 48612 48619	caldera
+T179	Attribute 49446 49456	calefactor
+T180	Attribute 49797 49808	Combustible
+T181	Attribute 51481 51490	actividad
+T182	Attribute 52066 52072	fuente
+T183	Attribute 52424 52447	Grupo electrógeno nuevo
+T184	Attribute 52458 52475	grupo electrógeno
+T185	Attribute 52584 52611	Grupo electrógeno existente
+T186	Attribute 52622 52639	grupo electrógeno
+T187	Attribute 53356 53361	móvil
+T188	Attribute 53387 53429	máquina móvil o equipo industrial portátil
+T189	Attribute 53432 53440	vehículo
+T190	Attribute 53964 53989	Maquinaria móvil fuera de
+T191	Attribute 54010 54040	maquinaria móvil fuera de ruta
+T192	Attribute 56214 56234	licuados de petróleo
+T193	Attribute 56491 56537	Gases licuados de petróleo para uso automotriz
+T194	Attribute 56884 56895	Combustible
+T195	Attribute 57336 57343	Plantel
+T196	Attribute 57352 57369	de aves de corral
+T197	Attribute 57375 57417	producción de carne o producción de huevos
+T198	Attribute 57419 57426	Plantel
+T199	Attribute 57500 57507	Plantel
+T200	Attribute 57529 57536	Plantel
+T201	Attribute 57715 57722	plantel
+T202	Attribute 58055 58062	plantel
+T203	Attribute 58442 58463	fuentes estacionarias
+T204	Attribute 58717 58724	proceso
+T205	Aim 4485 4496	focalizarse
+T206	Aim 6658 6667	priorizar
+T207	Aim 6823 6834	profundizar
+T208	Aim 11225 11235	acumularlo
+T209	Aim 13912 13921	predomina
+T210	Aim 15893 15902	constatar
+T211	Aim 22829 22839	definieron
+T212	Aim 25869 25876	mostrar
+T213	Aim 30881 30888	cumplir
+T214	Aim 31488 31495	cumplir
+T215	Aim 31932 31939	calculó
+T216	Aim 34466 34476	determinar
+T217	Aim 39653 39664	presentarán
+T218	Aim 39709 39716	mostrar
+T219	Aim 42043 42054	implementar
+T220	Aim 42641 42648	cumplir
+T221	Aim 43229 43240	implementar
+T222	Aim 44837 44845	focaliza
+T223	Aim 45523 45530	expresó
+T224	Aim 46527 46537	contribuir
+T225	Aim 46863 46873	identificó

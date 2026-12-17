@@ -3,6 +3,9 @@
 The decree repeats near-identical clauses; a random split puts copies in both
 train and test and inflates the test score.
 """
+import glob
+import json
+
 import numpy as np
 
 
@@ -61,3 +64,24 @@ def group_train_test_split(token_lists, test_size, seed):
     for grp in _shuffled_groups(token_lists, seed):
         (test if len(test) < target else train).extend(grp)
     return sorted(train), sorted(test)
+
+
+def statement_splits(data_dir="labeled_data", test_size=0.2, val_size=0.15, seed=42):
+    """One train/val/test assignment per statement, shared by every component and
+    by the joint model, so all test scores are on the same statements.
+    Returns {" ".join(tokens): "train" | "val" | "test"}."""
+    texts, seen = [], set()
+    for path in sorted(glob.glob(f"{data_dir}/*.jsonl")):
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                tokens = json.loads(line)["tokens"]
+                key = " ".join(tokens)
+                if key not in seen:
+                    seen.add(key)
+                    texts.append(tokens)
+    rest, test = group_train_test_split(texts, test_size, seed)
+    tr, va = group_train_test_split([texts[i] for i in rest], val_size, seed)
+    assign = {" ".join(texts[i]): "test" for i in test}
+    assign.update({" ".join(texts[rest[j]]): "train" for j in tr})
+    assign.update({" ".join(texts[rest[j]]): "val" for j in va})
+    return assign

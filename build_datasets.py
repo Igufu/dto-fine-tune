@@ -202,6 +202,7 @@ def build():
     stats = Counter()
     all_failed = defaultdict(list)
     implicit = Counter()
+    records = []
     for text in texts:
         text_f = fold(text)
         spans = defaultdict(set)
@@ -217,6 +218,9 @@ def build():
                 place_row(r, text, text_f, lo, lo + len(inner), spans, failed, implicit)
         tokens = tokenize(text)
         words = [text[s:e] for s, e in tokens]
+        # character spans in the whitespace-normalized text; None = unreliable
+        records.append({'text': text, 'statements': sorted(set(ids), key=int),
+                        'spans': {n: None if failed[n] else sorted(spans[n]) for n in COMPONENTS}})
         for name in COMPONENTS:
             if failed[name]:
                 stats[f'{name}_dropped'] += 1
@@ -227,11 +231,11 @@ def build():
                 'ner_tags': tags_for(tokens, sorted(spans[name])),
                 'statements': sorted(set(ids), key=int),
             })
-    return datasets, stats, all_failed, implicit
+    return datasets, stats, all_failed, implicit, records
 
 
 def main():
-    datasets, stats, failed, implicit = build()
+    datasets, stats, failed, implicit, _ = build()
     for name, (column, label_names) in COMPONENTS.items():
         ds = datasets[name]
         with open(f'{OUTPUT_DIR}/{name}.jsonl', 'w', encoding='utf-8') as f:

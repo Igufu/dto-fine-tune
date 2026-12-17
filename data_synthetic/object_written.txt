@@ -1,0 +1,87 @@
+# Synthetic statements written in the style of DS 31, following the IG coding guide
+# (sources/Notas guia_IG2_DS31*.pdf). One statement per line; {{...}} marks the
+# Direct Object (Content): the receiver of the Aim, without its leading article and
+# without its properties (relative clauses, "que ...", go to DO Property), indirect
+# object, conditions or purpose. Lines with no {{ }} have no direct object
+# (definitions, reflexive or intransitive aims) and train the all-O case.
+# Not copied from the decree. make_synthetic.py turns this into object_written.jsonl.
+La Superintendencia del Medio Ambiente deberá elaborar un {{programa anual de fiscalización}} para las fuentes estacionarias de la Región Metropolitana.
+Los titulares de calderas industriales deberán presentar un {{informe de mantención}} ante la Superintendencia del Medio Ambiente dentro de los primeros quince días de cada año.
+El Ministerio del Medio Ambiente actualizará el {{inventario de emisiones atmosféricas}} de la Región Metropolitana cada tres años.
+La SEREMI de Salud fiscalizará el {{cumplimiento de las restricciones de uso de leña}} durante los episodios críticos.
+Las municipalidades podrán suscribir {{convenios de colaboración}} con la SEREMI del Medio Ambiente para la ejecución de programas de educación ambiental.
+Los establecimientos que expendan combustibles deberán mantener a disposición de la autoridad los {{registros de calidad del combustible}} por un período mínimo de dos años.
+El Ministerio de Transportes y Telecomunicaciones diseñará un {{sistema de monitoreo de emisiones}} para los buses del transporte público.
+Se prohíbe la {{venta de calefactores a leña}} que no cuenten con certificación vigente.
+Los titulares de fuentes estacionarias deberán instalar un {{sistema de monitoreo continuo de emisiones}} en cada chimenea cuya emisión supere una tonelada anual de material particulado.
+La Superintendencia de Electricidad y Combustibles publicará el {{listado de artefactos certificados}} en su sitio web institucional.
+Durante los episodios de preemergencia, la Intendencia Regional comunicará las {{medidas de restricción vehicular}} a la ciudadanía con al menos doce horas de anticipación.
+Los propietarios de maquinaria fuera de ruta deberán acreditar el {{cumplimiento de los límites de emisión}} mediante un certificado emitido por un laboratorio autorizado.
+El Gobierno Regional financiará la {{pavimentación de calles de tierra}} en las comunas con mayor exposición a material particulado.
+La SEREMI del Medio Ambiente coordinará la {{elaboración de un protocolo de gestión de episodios}} con los servicios públicos competentes.
+Los grupos electrógenos de respaldo solo podrán utilizar {{petróleo diésel de uso vehicular}}.
+Las empresas distribuidoras de gas deberán informar los {{volúmenes de venta mensuales}} a la Superintendencia de Electricidad y Combustibles.
+El Ministerio de Vivienda y Urbanismo incorporará {{criterios de eficiencia energética}} en los programas de subsidio habitacional.
+Los titulares de proyectos sometidos al Sistema de Evaluación de Impacto Ambiental deberán compensar el {{total de sus emisiones}} de material particulado.
+La Superintendencia del Medio Ambiente podrá requerir {{información adicional}} a los titulares de fuentes estacionarias en cualquier momento.
+El Ministerio del Medio Ambiente implementará un {{programa de recambio de calefactores}} en las comunas de la zona saturada.
+Los establecimientos educacionales podrán solicitar {{material pedagógico sobre calidad del aire}} a la SEREMI del Medio Ambiente.
+La SEREMI de Agricultura promoverá el {{uso de técnicas alternativas a la quema agrícola}} entre los productores de la región.
+Se prohíbe la {{quema de neumáticos}} en todo el territorio de la Región Metropolitana.
+Los camiones de más de 3.860 kilogramos deberán portar el {{sello verde vigente}} para circular dentro del anillo de circunvalación.
+Para efectos del presente Plan, se entenderá por episodio crítico aquella situación en que la concentración de material particulado supera los niveles establecidos en la norma primaria.
+Carabineros de Chile controlará el {{cumplimiento de la restricción vehicular}} en las vías de acceso a la ciudad.
+Los titulares de plantas de asfalto deberán humectar los {{acopios de áridos}} al menos dos veces al día.
+La Superintendencia del Medio Ambiente dictará las {{instrucciones de carácter general}} necesarias para la aplicación del presente artículo.
+El Ministerio de Energía apoyará la {{instalación de sistemas solares térmicos}} en viviendas sociales.
+Las empresas constructoras deberán cubrir los {{camiones}} que transporten material particulado con lonas impermeables.
+Los titulares de fuentes estacionarias no podrán aumentar sus {{emisiones de material particulado}} respecto del año base.
+La SEREMI del Medio Ambiente difundirá el {{pronóstico diario de calidad del aire}} a través de los medios de comunicación.
+Los comerciantes de leña deberán inscribirse en el registro que para tal efecto administrará la SEREMI del Medio Ambiente.
+Los organismos públicos deberán renovar sus {{flotas de vehículos}} conforme a los estándares de emisión establecidos en el presente Decreto.
+El Ministerio de Obras Públicas incorporará {{exigencias de control de polvo}} en las bases de licitación de sus contratos de obras.
+Las industrias que utilicen combustibles sólidos deberán reemplazar sus {{calderas}} por equipos a gas natural en un plazo de cuatro años.
+La Superintendencia de Electricidad y Combustibles realizará {{muestreos periódicos de la calidad de la leña}} comercializada en la región.
+El presente Decreto entrará en vigencia a contar de su publicación en el Diario Oficial.
+La Intendencia Regional declarará los {{episodios críticos}} de acuerdo a los pronósticos de calidad del aire.
+Los titulares de grupos electrógenos deberán registrar las {{horas de funcionamiento de cada equipo}} en una bitácora.
+Las empresas de transporte público deberán capacitar a sus {{conductores}} en técnicas de conducción eficiente.
+La SEREMI del Medio Ambiente evaluará la {{efectividad de las medidas del Plan}} mediante un informe anual.
+Los municipios podrán otorgar {{incentivos tributarios}} a los vecinos que reemplacen sus calefactores a leña.
+El Servicio Agrícola y Ganadero fiscalizará la {{prohibición de quemas agrícolas}} en coordinación con la Corporación Nacional Forestal.
+Los titulares de fuentes estacionarias deberán entregar el {{reporte de emisiones}} y el {{certificado de calibración de los equipos}} a la Superintendencia del Medio Ambiente.
+La autoridad sanitaria podrá ordenar la {{paralización de las fuentes}} que no cumplan con los límites de emisión.
+El Ministerio del Medio Ambiente establecerá un {{sistema de compensación de emisiones}} para los nuevos proyectos inmobiliarios.
+Los vehículos de carga que ingresen a la zona urbana deberán contar con {{filtro de partículas}}.
+Durante los episodios de emergencia, se prohíbe el {{funcionamiento de calefactores a leña}} en toda la Provincia de Santiago.
+La SEREMI de Transportes difundirá el {{calendario de restricción vehicular}} con una semana de anticipación.
+Los titulares de establecimientos industriales deberán implementar {{planes de reducción de emisiones}} durante los episodios de alerta.
+El Ministerio de Educación incorporará {{contenidos de calidad del aire}} en los planes de estudio de enseñanza básica.
+La Superintendencia del Medio Ambiente sancionará las {{infracciones}} al presente Decreto conforme a su ley orgánica.
+Los distribuidores de combustibles deberán rotular los {{envases de parafina}} con la información de su contenido de azufre.
+La Corporación Nacional Forestal elaborará un {{programa de prevención de incendios forestales}} para la temporada estival.
+Los conductores de vehículos particulares deberán respetar la {{restricción vehicular}} establecida para cada episodio.
+La Intendencia podrá suspender las {{actividades deportivas al aire libre}} en los establecimientos educacionales durante los episodios de emergencia.
+Las empresas sanitarias deberán reducir las {{emisiones de olores}} provenientes de sus plantas de tratamiento.
+El Ministerio de Salud evaluará los {{efectos de la contaminación}} sobre la salud de la población.
+Los titulares de fundiciones deberán captar los {{gases de proceso}} mediante sistemas de extracción localizada.
+La SEREMI del Medio Ambiente certificará a los {{instaladores de calefactores}} que aprueben el curso de capacitación.
+Las municipalidades deberán barrer las {{calles pavimentadas}} con mayor flujo vehicular al menos una vez por semana.
+Los propietarios de viviendas podrán postular al {{subsidio de aislación térmica}} administrado por el Ministerio de Vivienda y Urbanismo.
+La Superintendencia de Electricidad y Combustibles verificará la {{hermeticidad de los estanques de almacenamiento}} en las estaciones de servicio.
+El Ministerio del Medio Ambiente publicará el {{informe de avance del Plan}} cada dos años.
+Los titulares de calderas de calefacción deberán realizar una {{medición de emisiones}} al menos una vez al año.
+Las empresas de buses deberán retirar de circulación los {{vehículos}} que no cumplan con la norma de emisión.
+La SEREMI del Medio Ambiente podrá solicitar el {{apoyo de Carabineros de Chile}} para la fiscalización de las medidas del Plan.
+Para estos efectos, se considerará como fuente nueva toda aquella que inicie su operación con posterioridad a la entrada en vigencia del presente Decreto.
+Las industrias deberán mantener {{registros de consumo de combustible}} durante al menos cinco años.
+El Gobierno Regional destinará {{recursos}} del Fondo Nacional de Desarrollo Regional a la ejecución de las medidas del Plan.
+Los titulares de estaciones de servicio deberán instalar {{sistemas de recuperación de vapores}} en todos sus surtidores.
+La SEREMI de Salud prohibirá el {{uso de chimeneas de hogar abierto}} en las comunas de la zona saturada.
+La Superintendencia del Medio Ambiente mantendrá un {{registro público de fuentes estacionarias}}.
+Los organismos de la administración del Estado deberán colaborar con la SEREMI del Medio Ambiente en la ejecución del Plan.
+El Ministerio de Transportes y Telecomunicaciones exigirá el {{estándar Euro VI}} a los buses que ingresen al sistema de transporte público.
+Los titulares de proyectos inmobiliarios deberán plantar {{árboles}} en una superficie equivalente al diez por ciento del terreno.
+La SEREMI del Medio Ambiente realizará {{campañas de educación ambiental}} durante el período de gestión de episodios críticos.
+Las fuentes estacionarias deberán operar dentro de los límites de emisión fijados en el presente capítulo.
+Los laboratorios de medición deberán acreditarse ante la Superintendencia del Medio Ambiente.

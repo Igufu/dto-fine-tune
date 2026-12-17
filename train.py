@@ -11,7 +11,7 @@ from transformers import (
 from tokenizer import tokenizer, tokenized_datasets, raw_datasets, tokenize_and_align_labels
 from metrics import LABEL_NAMES, compute_metrics_fns
 from weighting import WeightedTrainer, class_weights as compute_class_weights
-from splits import group_train_test_split
+from splits import statement_splits
 
 MODEL_CHECKPOINT = "PlanTL-GOB-ES/RoBERTalex"
 
@@ -19,17 +19,16 @@ data_collator = DataCollatorForTokenClassification(tokenizer=tokenizer)
 
 
 def main():
+    # train / val / test per statement, shared by every component and by
+    # joint/train_joint.py (near-duplicates kept on one side; splits.py).
+    # val picks the best epoch; test is touched once, at the end.
+    assign = statement_splits()
     for name, dataset in tokenized_datasets.items():
-        # train / val / test, near-duplicate lines kept on one side of every cut.
-        # val picks the best epoch; test is touched once, at the end, so its F1
-        # is not inflated by the checkpoint choice.
         raw = raw_datasets[name]
-        rest_idx, test_idx = group_train_test_split(raw["tokens"], test_size=0.2, seed=42)
-        tr, va = group_train_test_split(
-            [raw[i]["tokens"] for i in rest_idx], test_size=0.15, seed=42
-        )
-        train_idx = [rest_idx[i] for i in tr]
-        val_idx = [rest_idx[i] for i in va]
+        where = [assign[" ".join(t)] for t in raw["tokens"]]
+        train_idx = [i for i, w in enumerate(where) if w == "train"]
+        val_idx = [i for i, w in enumerate(where) if w == "val"]
+        test_idx = [i for i, w in enumerate(where) if w == "test"]
 
         def word_level(idx):
             # one label per word (first subword), same as diagnose.py and inference

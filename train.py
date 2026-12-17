@@ -7,44 +7,25 @@ from transformers import (
     AutoModelForTokenClassification,
     DataCollatorForTokenClassification,
     TrainingArguments,
-    Trainer,
 )
 
-from tokenizer import tokenizer, tokenized_datasets
+from tokenizer import tokenizer, tokenized_datasets, raw_datasets
 from metrics import LABEL_NAMES, compute_metrics_fns
+from weighting import CLASS_WEIGHTS, WeightedTrainer
+from splits import group_train_test_split
 
 MODEL_CHECKPOINT = "PlanTL-GOB-ES/RoBERTalex"
-
-CLASS_WEIGHTS = {
-    "deontic":   [1.0, 6.0, 5.5],
-    "object":    [1.0, 12.0, 10.0],
-    "attribute": [1.0, 5.0, 3.5],
-}
 
 data_collator = DataCollatorForTokenClassification(tokenizer=tokenizer)
 
 
-class WeightedTrainer(Trainer):
-    def __init__(self, *args, class_weights=None, **kwargs):
-        super().__init__(*args, **kwargs)
-        self.class_weights = class_weights
-
-    def compute_loss(self, model, inputs, return_outputs=False, **kwargs):
-        labels = inputs.pop("labels")
-        outputs = model(**inputs)
-        logits = outputs.logits
-        loss = torch.nn.functional.cross_entropy(
-            logits.view(-1, logits.size(-1)),
-            labels.view(-1),
-            weight=self.class_weights.to(logits.device),
-            ignore_index=-100,
-        )
-        return (loss, outputs) if return_outputs else loss
-
-
 def main():
     for name, dataset in tokenized_datasets.items():
-        split = dataset.train_test_split(test_size=0.2, seed=42)
+        # near-duplicate lines stay on one side, so test never has a copy in train
+        train_idx, test_idx = group_train_test_split(
+            raw_datasets[name]["tokens"], test_size=0.2, seed=42
+        )
+        split = {"train": dataset.select(train_idx), "test": dataset.select(test_idx)}
 
         label_names = LABEL_NAMES[name]
         id2label = {i: l for i, l in enumerate(label_names)}

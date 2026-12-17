@@ -23,7 +23,7 @@ The label lists live in `metrics.py` (`LABEL_NAMES`) and are duplicated in `buil
 1. `build_datasets.py`: `input/document.txt` + `input/standoff_comp.ann` (brat standoff) → `labeled_data/{deontic,object,attribute}.jsonl`, rows of `{"tokens", "ner_tags"}`. Splits on spaces, peels punctuation into its own `O` token, one example per line of text.
 2. `tokenizer.py`: loads the jsonl, tokenizes, aligns labels to subwords (continuation subwords get the `I-` label, not `-100`).
 3. `metrics.py`: seqeval precision/recall/F1 per component.
-4. `train.py`: per component, 80/20 split (seed 42), `WeightedTrainer` with hand-tuned `CLASS_WEIGHTS`, 20 epochs, best checkpoint by F1 → `models/<name>/final`, plus `log_history.json` and `val_counts.json` for the plots.
+4. `train.py`: per component, 80/20 near-duplicate-grouped split (seed 42, `splits.py`), `WeightedTrainer` with hand-tuned `CLASS_WEIGHTS`, 20 epochs, best checkpoint by F1 → `models/<name>/final`, plus `log_history.json` and `val_counts.json` for the plots.
 5. `inference.py`: runs the three models over `input/chap_1_&_2.txt` → `predictions.ann` (brat format, same class names).
 
 ## Running
@@ -40,5 +40,8 @@ Training runs on Colab, not locally: `train.ipynb` clones `github.com/Igufu/dto-
 - Only lines containing at least one span become examples, so the models never train on all-`O` lines, while inference runs over every line. Expect false positives on boilerplate.
 - Eval F1 in `train.py` is scored over every subword. `overfit.ipynb` scores the first subword per word, matching `aggregation_strategy="first"` in inference. The two numbers are not comparable.
 - `chap_1_&_2.txt` is exactly `document.txt[:59273]`, and every annotation starts after offset 59363, so the inference text is the unannotated prefix: no gold labels exist for it. The prediction viewer reads optional gold from `input/gold.ann`.
-- `standoff_comp.ann` contains duplicate and overlapping spans; `tag_id` keeps the first span that matches. `input/filtered.ann` is a smaller annotation set that no script reads.
+- `standoff_comp.ann` contains duplicate and overlapping spans; `tag_id` keeps the first span that matches.
+- A Deontic span in `standoff_comp.ann` is modal + main verb (*deberán presentar*, *gestionará*, *se exceptúan*), so it merges IG Deontic and Aim rather than marking the modal alone.
+- Annotation is partial: of 547 non-empty lines in the annotated region, 204 carry any span; 63 lines with a modal verb have no Deontic span, and 18 modal words sit as `O` inside Deontic training lines. Some "spurious" predictions are correct, so F1 is a lower bound.
+- The decree repeats near-identical clauses (about 8% of rows are near-duplicates). A random split puts copies on both sides and inflates test scores, so split with `splits.py` (`group_train_test_split`, `group_kfold`), never `Dataset.train_test_split`.
 - `build_datasets.py` trims whitespace from span edges; `inference.py` also trims punctuation and drops spans made only of stopwords.

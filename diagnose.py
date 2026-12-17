@@ -21,6 +21,8 @@ from statistics import mean, pstdev
 
 import numpy as np
 
+from splits import group_kfold
+
 COMPONENTS = ["deontic", "attribute", "object"]
 LABEL_NAMES = {
     "deontic": ["O", "B-DEO", "I-DEO"],
@@ -35,15 +37,6 @@ B, I = 1, 2
 def load_rows(name):
     with open(f"labeled_data/{name}.jsonl", encoding="utf-8") as f:
         return [json.loads(l) for l in f]
-
-
-def kfold(n, k, seed):
-    perm = np.random.RandomState(seed).permutation(n)
-    folds = np.array_split(perm, k)
-    for i in range(k):
-        test = folds[i].tolist()
-        train = np.concatenate([folds[j] for j in range(k) if j != i]).tolist()
-        yield train, test
 
 
 def subsample(train_idx, fraction, seed):
@@ -167,7 +160,7 @@ def train_and_predict(model_name, name, train_rows, eval_sets, epochs, seed, wei
 
     labels = LABEL_NAMES[name]
     model = AutoModelForTokenClassification.from_pretrained(
-        model_name, num_labels=3,
+        model_name, num_labels=3, ignore_mismatched_sizes=True,
         id2label=dict(enumerate(labels)), label2id={l: i for i, l in enumerate(labels)},
     )
     args = TrainingArguments(
@@ -181,7 +174,7 @@ def train_and_predict(model_name, name, train_rows, eval_sets, epochs, seed, wei
                   data_collator=DataCollatorForTokenClassification(tok),
                   processing_class=tok)
     if weighted:
-        from train import CLASS_WEIGHTS, WeightedTrainer
+        from weighting import CLASS_WEIGHTS, WeightedTrainer
         trainer = WeightedTrainer(
             class_weights=torch.tensor(CLASS_WEIGHTS[name], dtype=torch.float), **common)
     else:
@@ -275,7 +268,7 @@ def main():
         for name in args.components:
             data = load_rows(name)
             print(f"\n=== {name}: {len(data)} examples, {args.folds} folds ===")
-            for fold, (train_idx, test_idx) in enumerate(kfold(len(data), args.folds, args.seed)):
+            for fold, (train_idx, test_idx) in enumerate(group_kfold([r["tokens"] for r in data], args.folds, args.seed)):
                 test_rows = [data[i] for i in test_idx]
                 for frac in args.fractions:
                     sub = subsample(train_idx, frac, args.seed + fold)
